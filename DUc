@@ -1,0 +1,42 @@
+flowchart TD
+    %% Định nghĩa các làn (Swimlanes)
+    subgraph "Thiết kế & R&D"
+        A(Khởi tạo dự án sản phẩm mới)
+        B[Biên soạn tài liệu kỹ thuật chi tiết: thành phần, chức năng, cấu tạo, mục đích sử dụng]
+        J[Yêu cầu làm rõ thông tin sản phẩm hoặc đề xuất thay đổi thiết kế nếu mã HS quá bất lợi]
+    end
+
+    subgraph "Hải quan/Tuân thủ"
+        C[Phân tích dữ liệu, tra cứu biểu thuế, áp dụng nguyên tắc phân loại HS]
+        D[Đề xuất mã HS dự kiến và các yêu cầu pháp lý liên quan (giấy phép, kiểm tra chuyên ngành)]
+        E[Chia sẻ mã HS dự kiến và các yêu cầu]
+    end
+
+    subgraph "Logistics"
+        F[Đánh giá tác động đến chi phí vận tải, thuế nhập khẩu, thời gian thông quan]
+        G[Xác nhận tính khả thi của mã HS trong chuỗi cung ứng]
+    end
+
+    subgraph "Quản lý Dự án"
+        H{Có vướng mắc hoặc cần điều chỉnh không?}
+        I[Phê duyệt mã HS cuối cùng cho dự án]
+        K[Cập nhật mã HS đã thống nhất vào hệ thống ERP/Tài liệu chính thức của dự án]
+        L(Sẵn sàng sản xuất và xuất/nhập khẩu với mã HS đã thống nhất)
+    end
+
+    %% Định nghĩa luồng quy trình (Flow)
+    A --> B
+    B -- Gửi tài liệu --> C
+    C --> D
+    D --> E
+    E -- Gửi thông tin --> F
+    E -- Gửi thông tin --> H
+    F --> G
+    G -- Gửi đánh giá --> H
+    
+    H -- "CÓ" --> J
+    J -- Quay lại R&D --> B
+    
+    H -- "KHÔNG" --> I
+    I --> K
+    K --> L
